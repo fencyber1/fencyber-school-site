@@ -1,17 +1,20 @@
-export const SITE_URL = "https://evergreenfield-montessori.vercel.app";
-export const SITE_NAME = "Evergreenfield Montessori School";
+export const SITE_URL = "https://example.com";
+export const SITE_NAME = "Your School Name";
+export const SITE_SHORT_NAME = "YSN";
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const PHONE_MAIN = "+233553355377";
-export const PHONE_DISPLAY = "055 335 5377";
-export const WHATSAPP_URL = "https://wa.me/233553355377";
-export const SITE_EMAIL = "info@evergreenfieldmontessori.edu.gh"; // fictional demo email
-export const MOTTO = "Knowledge, Scholarship, Illumination";
-export const ADDRESS_SHORT = "Plot 12, Mango Avenue, Ablekuma Fan-Milk, Accra, Ghana"; // fictional demo address
-export const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Mango+Avenue+Ablekuma+Fan-Milk+Accra";
-export const HOURS_SHORT = "Mon–Fri · 6:00am–5:00pm · Sat–Sun Closed";
+export const PHONE_MAIN = "+233 XX XXX XXXX";
+export const PHONE_DISPLAY = "+233 XX XXX XXXX";
+export const SITE_EMAIL = "info@yourschool.com";
+export const MOTTO = "Your School Motto Goes Here";
+export const ADDRESS_SHORT = "Your School Address, City, Ghana";
+export const ADDRESS_LOCALITY = "Accra";
+export const MAPS_URL = "https://www.openstreetmap.org/#map=13/5.6037/-0.1870";
+// OpenStreetMap embed centred on Accra with no marker.
+export const MAP_EMBED_URL =
+  "https://www.openstreetmap.org/export/embed.html?bbox=-0.3000%2C5.5300%2C-0.0700%2C5.6700&layer=mapnik";
+export const HOURS_SHORT = "Mon–Fri · 8:00am–4:00pm · Sat–Sun Closed";
 
 export function pageUrl(path: string) {
   return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
@@ -30,13 +33,14 @@ export function seoPage(opts: { title: string; description: string; path: string
       { property: "og:image:width", content: String(OG_IMAGE_WIDTH) },
       { property: "og:image:height", content: String(OG_IMAGE_HEIGHT) },
       { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:alt", content: "Evergreenfield Montessori School" },
+      { property: "og:image:alt", content: SITE_NAME },
       { property: "og:locale", content: "en_GH" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: opts.title },
       { name: "twitter:description", content: opts.description },
-      { name: "twitter:image", content: OG_IMAGE },      { name: "theme-color", content: "#041a36" },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "theme-color", content: "#041a36" },
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -53,39 +57,31 @@ export const schoolSchema = {
   name: SITE_NAME,
   slogan: MOTTO,
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.jpg`,
+  logo: `${SITE_URL}/logo.svg`,
   image: OG_IMAGE,
   email: SITE_EMAIL,
   telephone: PHONE_MAIN,
-  foundingDate: "2012",
-  founder: [{ "@type": "Person", name: "Grace Owusu" }],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Plot 12, Mango Avenue, Ablekuma Fan-Milk",
-    addressLocality: "Accra",
+    streetAddress: ADDRESS_SHORT,
+    addressLocality: ADDRESS_LOCALITY,
     addressCountry: "GH",
   },
   location: [
     {
       "@type": "Place",
-      name: "Evergreenfield Montessori School — Ablekuma Fan-Milk",
+      name: SITE_NAME,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Plot 12, Mango Avenue, Ablekuma Fan-Milk",
-        addressLocality: "Accra",
+        streetAddress: ADDRESS_SHORT,
+        addressLocality: ADDRESS_LOCALITY,
         addressCountry: "GH",
       },
       telephone: PHONE_MAIN,
     },
   ],
-  openingHours: "Mo-Fr 06:00-17:00",
-  sameAs: [
-    "https://web.facebook.com/evergreenfieldmontsch",
-    "https://www.instagram.com/evergreenfieldmontsch/",
-    "https://www.tiktok.com/@evergreenfieldmontsch",
-    "https://twitter.com/evergreenfield1",
-    "https://www.youtube.com/@evergreenfieldmontsch",
-  ],
+  openingHours: "Mo-Fr 08:00-16:00",
+  sameAs: [] as string[],
 };
 
 export const faqSchema = {
@@ -94,10 +90,10 @@ export const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What ages does Evergreenfield Montessori School accept?",
+      name: "What ages do you accept?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We welcome children from 18 months to 15 years — from Creche to JHS — call 055 335 5377 and we will help with class placement.",
+        text: "We welcome children from 18 months to 15 years, from Creche to JHS, and we are happy to help with class placement.",
       },
     },
     {
@@ -105,7 +101,7 @@ export const faqSchema = {
       name: "How do I apply for admission?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Admission forms are picked up from the school premises. Submit the completed form with your child's birth certificate and health/immunization cards, then book a school visit.",
+        text: "Admission forms are collected from the school premises. Submit the completed form with your child's birth certificate and health/immunization cards, then book a school visit.",
       },
     },
     {
@@ -113,7 +109,7 @@ export const faqSchema = {
       name: "Can I tour the campus before enrolling?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Appointments may be booked by phone — call 055 335 5377 — and we will arrange a weekday visit.",
+        text: "Yes. Appointments may be booked in advance and we will arrange a weekday visit.",
       },
     },
     {
@@ -121,7 +117,7 @@ export const faqSchema = {
       name: "What are the school hours?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "School runs Monday to Friday, 6:00 a.m. to 5:00 p.m. Saturday and Sunday are closed.",
+        text: "School runs Monday to Friday, 8:00 a.m. to 4:00 p.m. Saturday and Sunday are closed.",
       },
     },
     {
@@ -134,10 +130,10 @@ export const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Where is Evergreenfield Montessori School located?",
+      name: "Where is the school located?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We are at Plot 12, Mango Avenue, Ablekuma Fan-Milk, Accra, Ghana.",
+        text: "Our school is located at Your School Address, City, Ghana.",
       },
     },
   ],

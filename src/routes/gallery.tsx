@@ -8,62 +8,57 @@ import { seoPage } from "@/lib/seo";
 export const Route = createFileRoute("/gallery")({
   head: () =>
     seoPage({
-      title: "Photo Gallery | Evergreenfield Montessori School",
+      title: "Photo Gallery | Your School Name",
       description:
-        "See life at Evergreenfield Montessori School at Ablekuma Fan-Milk, Accra, Ghana — classrooms, outdoor play, reading, and school events from Creche to JHS.",
+        "See life at our school in Ghana — classrooms, outdoor play, reading, and school events from Creche to JHS.",
       path: "/gallery",
     }),
   component: Gallery,
 });
 
-// TODO: add Evergreenfield photos to public/gallery/evergreenfield/ as
-// evergreenfield-01.jpg, evergreenfield-02.jpg, ... then point `photos` at them:
-//   const photos = Array.from({ length: N }, (_, i) => ({
-//     src: `/gallery/evergreenfield/evergreenfield-${String(i + 1).padStart(2, "0")}.jpg`,
-//     alt: `Evergreenfield Montessori School gallery photo ${i + 1}`,
-//   }));
-const photos: Array<{ src: string; alt: string }> = [];
+const photos: Array<{ src: string; alt: string }> = [
+  { src: "/images/hero-classroom.jpg", alt: "Students and a teacher in a classroom" },
+  { src: "/images/classroom.jpg", alt: "A bright, tidy classroom with desks" },
+  { src: "/images/outdoor-play.jpg", alt: "Children playing together outdoors" },
+  { src: "/images/reading.jpg", alt: "Books, pencils, and alphabet blocks on a table" },
+  { src: "/images/library.jpg", alt: "Library reading area with bookshelves" },
+  { src: "/images/students-arrival.jpg", alt: "Young pupils arriving at school with backpacks" },
+  { src: "/images/graduation.jpg", alt: "Students celebrating graduation" },
+  { src: "/images/early-blocks.jpg", alt: "A child stacking colourful blocks" },
+];
 
 function Gallery() {
   return (
     <main>
       <PageHero
         eyebrow="School gallery"
-        title="Life at Evergreenfield."
-        intro="Classrooms, outdoor play, reading corners, and celebrations — a look inside Evergreenfield Montessori School, Ablekuma Fan-Milk, Accra."
+        title="Life at our school."
+        intro="Classrooms, outdoor play, reading corners, and celebrations — a look inside our school in Ghana."
       />
-      <Section eyebrow="Photo gallery" title="New photos coming soon.">
-        {photos.length === 0 ? (
-          <div className="grid place-items-center rounded-lg border border-ink/10 bg-surface p-12 text-center">
-            <div>
-              <p className="text-xl font-black">Our photo wall is being prepared.</p>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-                We are adding fresh Evergreenfield Montessori School pictures. Please check
-                back soon — or book a visit to see the school in person.
-              </p>
-              <Button asChild className="mt-6 rounded-none bg-action text-action-foreground hover:bg-action/90">
-                <Link to="/contact">Book a school visit</Link>
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {photos.map((photo) => (
-              <figure
-                key={photo.src}
-                className="block aspect-square w-full overflow-hidden rounded-lg border border-ink/10 bg-surface"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-full object-cover"
-                />
-              </figure>
-            ))}
-          </div>
-        )}
+      <Section eyebrow="Photo gallery" title="A glimpse of every school day.">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {photos.map((photo) => (
+            <figure
+              key={photo.src}
+              className="block aspect-square w-full overflow-hidden rounded-lg border border-ink/10 bg-surface"
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={800}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+        <div className="mt-8">
+          <Button asChild className="rounded-none bg-action text-action-foreground hover:bg-action/90">
+            <Link to="/contact">Book a school visit</Link>
+          </Button>
+        </div>
       </Section>
     </main>
   );

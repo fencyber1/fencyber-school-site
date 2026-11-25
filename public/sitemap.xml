@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/</loc>
+    <loc>https://example.com/</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/about</loc>
+    <loc>https://example.com/about</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/programs</loc>
+    <loc>https://example.com/programs</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/admissions</loc>
+    <loc>https://example.com/admissions</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/campus</loc>
+    <loc>https://example.com/campus</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/team</loc>
+    <loc>https://example.com/team</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/contact</loc>
+    <loc>https://example.com/contact</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/gallery</loc>
+    <loc>https://example.com/gallery</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://evergreenfield-montessori.vercel.app/tour</loc>
+    <loc>https://example.com/tour</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 
 import { seoPage } from "@/lib/seo";
 
-export const Route=createFileRoute("/admissions")({head:()=>seoPage({title:"Admissions & Fees — Evergreenfield Montessori School, Accra",description:"Apply to Evergreenfield Montessori School, Accra — admission forms collected at the premises, requirements, fee structure (one-time registration + 3 termly payments), and enquiry options.",path:"/admissions"}),component:Admissions});
+export const Route=createFileRoute("/admissions")({head:()=>seoPage({title:"Admissions & Fees — Your School Name",description:"Apply to Your School Name in Ghana — admission forms collected at the premises, requirements, fee structure (one-time registration + 3 termly payments), and enquiry options.",path:"/admissions"}),component:Admissions});
 
-function Admissions(){const steps=[[MessageSquare,"Start a conversation","Tell us what you are looking for and ask any first questions."],[School,"Visit Evergreenfield","Meet teachers, see classes in action, and experience the campus."],[FileText,"Apply","Complete the application and provide recent school records."],[UserCheck,"Meet & decide","A family visit and a friendly interaction with your child complete the process."]];
+function Admissions(){const steps=[[MessageSquare,"Start a conversation","Tell us what you are looking for and ask any first questions."],[School,"Visit our school","Meet teachers, see classes in action, and experience the campus."],[FileText,"Apply","Complete the application and provide recent school records."],[UserCheck,"Meet & decide","A family visit and a friendly interaction with your child complete the process."]];
 return <main>
 <PageHero eyebrow="Admissions" title="A clear path to your child’s next chapter." intro="Choosing a school is a big decision. Our admissions experience is designed to feel personal, transparent, and easy to navigate."/>
 <Section eyebrow="How to join" title="Four straightforward steps.">
@@ -32,10 +32,11 @@ return <article key={title as string} className="rounded-lg border border-ink/10
 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-growth"/>{x}</li>)}</ul>:<div className="mt-4 space-y-4 text-sm text-paper/70">
 <p className="leading-relaxed">{list as string}</p>
 <div className="flex flex-col gap-2">
-<a href="tel:+233553355377" className="rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-center font-bold text-paper hover:bg-paper/20">Call 055 335 5377</a>
-<a href="https://wa.me/233553355377" target="_blank" rel="noreferrer" className="rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-center font-bold text-paper hover:bg-paper/20">WhatsApp us</a>
-<Button asChild className="rounded-none bg-action text-action-foreground hover:bg-action/90">
-<Link to="/contact">Send an enquiry</Link>
+<Button asChild className="h-auto rounded-none bg-action py-2.5 text-action-foreground hover:bg-action/90">
+<Link to="/contact">Contact admissions</Link>
+</Button>
+<Button asChild variant="outline" className="h-auto rounded-none border-paper/20 bg-paper/10 py-2.5 text-paper hover:bg-paper/20 hover:text-paper">
+<Link to="/contact">See every contact option</Link>
 </Button>
 </div>
 </div>}</article>)}</div>

@@ -1,33 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router"; import { PageHero, Section } from "@/components/school-shared"; import { seoPage } from "@/lib/seo";
-export const Route=createFileRoute("/team")({head:()=>seoPage({title:"Meet the Team — Evergreenfield Montessori School, Accra",description:"Meet Evergreenfield Montessori School's leadership and teaching team — dedicated Montessori and Ghana curriculum educators at Ablekuma Fan-Milk, Accra, Ghana.",path:"/team"}),component:Team});
+import { createFileRoute } from "@tanstack/react-router"; import { UserRound } from "lucide-react"; import { PageHero, Section } from "@/components/school-shared"; import { SITE_NAME, seoPage } from "@/lib/seo";
+export const Route=createFileRoute("/team")({head:()=>seoPage({title:"Meet the Team — Your School Name",description:"Meet the leadership and teaching team at Your School Name — experienced educators supporting children from Creche to JHS in Ghana.",path:"/team"}),component:Team});
+
+const roles = [
+  ["Headteacher", "Leads the school with a focus on high expectations, pastoral care, and steady progress for every child."],
+  ["Assistant Headteacher", "Supports teaching and learning across the school, with day-to-day care for pupils and staff."],
+  ["Head of Academics", "Oversees curriculum planning, assessment, and the professional development of our teachers."],
+] as const;
+
 function Team(){return <main>
-<PageHero eyebrow="Meet the team" title="Trust begins with the people who show up every day." intro="Evergreenfield is led by an experienced educator, supported by caring Montessori-trained teachers from Creche to JHS."/>
+<PageHero eyebrow="Meet the team" title="Trust begins with the people who show up every day." intro={`${SITE_NAME} is led by an experienced educator, supported by caring teachers from Creche to JHS.`}/>
 <Section eyebrow="Leadership" title="Led with experience.">
 <div className="grid gap-5 md:grid-cols-3">
-<article className="overflow-hidden rounded-lg border border-ink/10 bg-surface">
-<div className="grid aspect-[4/5] w-full place-items-center bg-ink text-5xl font-black text-paper" role="img" aria-label="Mr. Daniel Boakye, Principal — photo coming soon">DB</div>
+{roles.map(([role, text]) =>
+<article key={role} className="overflow-hidden rounded-lg border border-ink/10 bg-surface">
+<div className="grid aspect-[4/5] w-full place-items-center bg-paper-2 text-ink/20" role="img" aria-label={`${role} placeholder avatar`}><UserRound className="size-24" strokeWidth={1.25}/></div>
 <div className="p-5">
-<h2 className="text-xl font-black">Mr. Daniel Boakye</h2>
-<p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-action">Principal</p>
-<p className="mt-3 text-sm leading-relaxed text-ink-soft">Mr. Boakye leads Evergreenfield with a passion for Montessori education and the Ghana curriculum — guiding children from their first day in Creche to graduation day in JHS.</p>
+<h2 className="text-xl font-black">{role}</h2>
+<p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-action">Leadership team</p>
+<p className="mt-3 text-sm leading-relaxed text-ink-soft">{text}</p>
 </div>
-</article>
-<article className="overflow-hidden rounded-lg border border-ink/10 bg-surface">
-<div className="grid aspect-[4/5] w-full place-items-center bg-ink text-5xl font-black text-paper" role="img" aria-label="Mrs. Grace Owusu, Proprietor — photo coming soon">GO</div>
-<div className="p-5">
-<h2 className="text-xl font-black">Mrs. Grace Owusu</h2>
-<p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-action">Proprietor & Founder</p>
-<p className="mt-3 text-sm leading-relaxed text-ink-soft">An educationist who founded Evergreenfield in 2012 with a simple vision — a school where every child is known, loved, and challenged to shine.</p>
-</div>
-</article>
-<article className="overflow-hidden rounded-lg border border-ink/10 bg-surface">
-<div className="grid aspect-[4/5] w-full place-items-center bg-ink text-5xl font-black text-paper" role="img" aria-label="Evergreenfield teaching team — photo coming soon">E</div>
-<div className="p-5">
-<h2 className="text-xl font-black">Teaching Team</h2>
-<p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-action">Montessori & subject educators</p>
-<p className="mt-3 text-sm leading-relaxed text-ink-soft">Caring teachers in every class — from Montessori directresses in the early years to BECE coaches in JHS — who notice the whole child.</p>
-</div>
-</article>
+</article>)}
 </div>
 </Section>
 <Section dark eyebrow="Our standard" title="Great teaching is personal.">

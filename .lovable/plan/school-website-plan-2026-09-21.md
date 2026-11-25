@@ -1,4 +1,4 @@
-# Honeywell School Website Plan
+# School Website Plan
 
 ## Goal
 Create a fast, mobile-first school website that reassures parents immediately and consistently guides them toward contacting admissions.

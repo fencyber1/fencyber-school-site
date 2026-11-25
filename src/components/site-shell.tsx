@@ -3,7 +3,17 @@ import { Facebook, Instagram, Mail, MapPin, Menu, MessageCircle, Phone, Youtube 
 import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
-import { JsonLd, breadcrumbSchema, schoolSchema } from "@/lib/seo";
+import {
+  ADDRESS_SHORT,
+  JsonLd,
+  MAPS_URL,
+  MOTTO,
+  PHONE_DISPLAY,
+  SITE_EMAIL,
+  SITE_NAME,
+  breadcrumbSchema,
+  schoolSchema,
+} from "@/lib/seo";
 import {
   Sheet,
   SheetClose,
@@ -29,28 +39,52 @@ function SchoolMonogram({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid size-12 shrink-0 place-items-center rounded-full bg-action text-xl font-black text-action-foreground shadow-sm ring-1 ring-ink/10 ${className}`}
+      className={`grid size-12 shrink-0 place-items-center rounded-full bg-action text-sm font-black text-action-foreground shadow-sm ring-1 ring-ink/10 ${className}`}
     >
-      E
+      YSN
     </span>
   );
 }
 
-// Shows public/logo.jpg (school crest) in its natural aspect; falls back to the monogram until then.
+// Shows the generic public/logo.svg badge; falls back to a monogram until then.
 function SchoolCrest({ className = "" }: { className?: string }) {
   const [missing, setMissing] = useState(false);
   if (missing) return <SchoolMonogram className={className} />;
   return (
     <img
-      src="/logo.jpg"
-      alt="Evergreenfield Montessori School crest"
+      src="/logo.svg"
+      alt={`${SITE_NAME} logo`}
       width={96}
-      height={96}
+      height={115}
       onError={() => setMissing(true)}
-      className={`h-12 w-auto shrink-0 rounded-md bg-white object-contain px-1 shadow-sm ring-1 ring-ink/10 ${className}`}
+      className={`h-12 w-auto shrink-0 rounded-md bg-white object-contain p-1 shadow-sm ring-1 ring-ink/10 ${className}`}
     />
   );
 }
+
+const socials = [
+  { label: "Facebook", href: "#", icon: <Facebook className="size-4" /> },
+  { label: "Instagram", href: "#", icon: <Instagram className="size-4" /> },
+  {
+    label: "TikTok",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+      </svg>
+    ),
+  },
+  {
+    label: "X",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
+  },
+  { label: "YouTube", href: "#", icon: <Youtube className="size-4" /> },
+];
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -60,16 +94,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <JsonLd data={schoolSchema} />
       {crumbs && <JsonLd data={crumbs} />}
       <div className="bg-amber-400 px-4 py-2 text-center text-xs font-black uppercase tracking-[0.14em] text-ink">
-        Demo website — photos, names and addresses on this site are fictional and for demonstration only
+        Template demo — names, contact details and images on this site are placeholders
       </div>
       <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-3" aria-label="Evergreenfield Montessori School home">
+          <Link to="/" className="flex items-center gap-3" aria-label={`${SITE_NAME} home`}>
             <SchoolCrest />
             <span className="leading-none">
-              <span className="block text-[15px] font-extrabold">EVERGREENFIELD MONTESSORI SCHOOL</span>
+              <span className="block text-[15px] font-extrabold">YOUR SCHOOL NAME</span>
               <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.22em] text-ink-soft">
-                Knowledge · Scholarship · Illumination
+                {MOTTO}
               </span>
             </span>
           </Link>
@@ -90,7 +124,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
           <div className="hidden items-center gap-2 sm:flex">
             <Button asChild variant="ghost" size="icon" aria-label="Call admissions">
-              <a href="tel:+233553355377"><Phone /></a>
+              <a href="#"><Phone /></a>
             </Button>
             <Button asChild className="rounded-none bg-action text-action-foreground hover:bg-action/90">
               <Link to="/contact"><span className="size-2 rounded-full bg-action-foreground" />Contact Admissions</Link>
@@ -103,7 +137,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </SheetTrigger>
             <SheetContent className="w-[88%] bg-paper">
               <SheetHeader className="text-left">
-                <SheetTitle className="font-extrabold text-ink">Evergreenfield Montessori School</SheetTitle>
+                <SheetTitle className="font-extrabold text-ink">Your School Name</SheetTitle>
                 <SheetDescription>Explore our school and speak with admissions.</SheetDescription>
               </SheetHeader>
               <nav className="mt-8 grid gap-1" aria-label="Mobile navigation">
@@ -126,15 +160,22 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <footer className="bg-ink pb-20 text-paper/70 lg:pb-0">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-3"><SchoolCrest /><span className="font-extrabold text-paper">Evergreenfield Montessori School</span></div>
-            <p className="mt-4 font-serif text-lg italic leading-snug text-paper">“Knowledge, Scholarship, Illumination.”</p>
+            <div className="flex items-center gap-3"><SchoolCrest /><span className="font-extrabold text-paper">{SITE_NAME}</span></div>
+            <p className="mt-4 font-serif text-lg italic leading-snug text-paper">“{MOTTO}.”</p>
             <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-paper/50">Our motto</p>
             <div className="mt-4 flex items-center gap-2">
-              <Button asChild variant="outline" size="icon" className="size-9 rounded-full border-paper/20 bg-transparent text-paper/70 hover:bg-paper/10 hover:text-paper" aria-label="Evergreenfield Montessori School on Facebook"><a href="https://web.facebook.com/evergreenfieldmontsch" target="_blank" rel="noreferrer"><Facebook className="size-4" /></a></Button>
-              <Button asChild variant="outline" size="icon" className="size-9 rounded-full border-paper/20 bg-transparent text-paper/70 hover:bg-paper/10 hover:text-paper" aria-label="Evergreenfield Montessori School on Instagram"><a href="https://www.instagram.com/evergreenfieldmontsch/" target="_blank" rel="noreferrer"><Instagram className="size-4" /></a></Button>
-              <Button asChild variant="outline" size="icon" className="size-9 rounded-full border-paper/20 bg-transparent text-paper/70 hover:bg-paper/10 hover:text-paper" aria-label="Evergreenfield Montessori School on TikTok"><a href="https://www.tiktok.com/@evergreenfieldmontsch" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg></a></Button>
-              <Button asChild variant="outline" size="icon" className="size-9 rounded-full border-paper/20 bg-transparent text-paper/70 hover:bg-paper/10 hover:text-paper" aria-label="Evergreenfield Montessori School on X"><a href="https://twitter.com/evergreenfield1" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a></Button>
-              <Button asChild variant="outline" size="icon" className="size-9 rounded-full border-paper/20 bg-transparent text-paper/70 hover:bg-paper/10 hover:text-paper" aria-label="Evergreenfield Montessori School on YouTube"><a href="https://www.youtube.com/@evergreenfieldmontsch" target="_blank" rel="noreferrer"><Youtube className="size-4" /></a></Button>
+              {socials.map((social) => (
+                <Button
+                  key={social.label}
+                  asChild
+                  variant="outline"
+                  size="icon"
+                  className="size-9 rounded-full border-paper/20 bg-transparent text-paper/70 hover:bg-paper/10 hover:text-paper"
+                  aria-label={`${SITE_NAME} on ${social.label}`}
+                >
+                  <a href={social.href}>{social.icon}</a>
+                </Button>
+              ))}
             </div>
           </div>
           <div>
@@ -146,21 +187,21 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-action">Admissions</p>
             <div className="mt-4 space-y-3 text-sm">
-              <a href="tel:+233553355377" className="flex items-center gap-2 hover:text-paper"><Phone className="size-4" /> 055 335 5377</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Mango+Avenue+Ablekuma+Fan-Milk+Accra" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-paper"><MapPin className="size-4" /> Plot 12, Mango Avenue, Ablekuma Fan-Milk</a>
-              <a href="mailto:info@evergreenfieldmontessori.edu.gh" className="flex items-center gap-2 hover:text-paper"><Mail className="size-4" /> info@evergreenfieldmontessori.edu.gh</a>
+              <a href="#" className="flex items-center gap-2 hover:text-paper"><Phone className="size-4" /> {PHONE_DISPLAY}</a>
+              <a href={MAPS_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-paper"><MapPin className="size-4" /> {ADDRESS_SHORT}</a>
+              <a href={`mailto:${SITE_EMAIL}`} className="flex items-center gap-2 hover:text-paper"><Mail className="size-4" /> {SITE_EMAIL}</a>
               <Link to="/contact" className="flex items-center gap-2 hover:text-paper"><MessageCircle className="size-4" /> Ask a question</Link>
             </div>
           </div>
         </div>
-        <div className="border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/50">© 2026 Evergreenfield Montessori School · Demo website · Ablekuma Fan-Milk, Accra, Ghana</div>
+        <div className="border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/50">© 2026 {SITE_NAME} · Demo website · {ADDRESS_SHORT}</div>
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 p-3 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-md gap-2">
-          <Button asChild variant="outline" size="icon" className="size-11 shrink-0 rounded-full"><a href="tel:+233553355377" aria-label="Call admissions"><Phone /></a></Button>
+          <Button asChild variant="outline" size="icon" className="size-11 shrink-0 rounded-full"><a href="#" aria-label="Call admissions"><Phone /></a></Button>
           <Button asChild className="h-11 flex-1 rounded-none bg-action text-action-foreground hover:bg-action/90"><Link to="/contact">Contact Admissions</Link></Button>
-          <Button asChild variant="outline" size="icon" className="size-11 shrink-0 rounded-full border-growth/40 text-growth hover:border-growth hover:bg-growth/10"><a href="https://wa.me/233553355377?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20admissions." target="_blank" rel="noreferrer" aria-label="Chat with admissions on WhatsApp"><MessageCircle /></a></Button>
+          <Button asChild variant="outline" size="icon" className="size-11 shrink-0 rounded-full"><a href={`mailto:${SITE_EMAIL}`} aria-label="Email admissions"><Mail /></a></Button>
         </div>
       </div>
     </div>

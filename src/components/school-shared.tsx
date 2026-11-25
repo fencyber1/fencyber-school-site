@@ -3,6 +3,7 @@ import { ArrowRight, Check, MessageCircle, Send, X } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+import { PHONE_DISPLAY } from "@/lib/seo";
 
 export function PageHero({ eyebrow, title, intro, image, imageAlt }: { eyebrow: string; title: string; intro: string; image?: string; imageAlt?: string }) {
   return (
@@ -15,7 +16,7 @@ export function PageHero({ eyebrow, title, intro, image, imageAlt }: { eyebrow: 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-lg">{intro}</p>
           <Button asChild className="mt-7 rounded-none bg-action text-action-foreground hover:bg-action/90"><Link to="/contact">Contact Admissions <ArrowRight /></Link></Button>
         </div>
-        {image && <div className="lg:col-span-5"><div className="-skew-x-3 overflow-hidden rounded-lg border border-paper/20 bg-paper/10 p-2"><img src={image} alt={imageAlt ?? "Evergreenfield Montessori School"} width={1280} height={900} className="aspect-[4/3] w-full object-cover" /></div></div>}
+        {image && <div className="lg:col-span-5"><div className="-skew-x-3 overflow-hidden rounded-lg border border-paper/20 bg-paper/10 p-2"><img src={image} alt={imageAlt ?? "School campus"} width={1280} height={900} className="aspect-[4/3] w-full object-cover" /></div></div>}
       </div>
     </section>
   );
@@ -29,34 +30,20 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   const [sent, setSent] = useState(false);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const values = new FormData(event.currentTarget);
-    const get = (name: string) => String(values.get(name) ?? "").trim();
-    const lines = [
-      "Hello Evergreenfield Montessori School — admission enquiry",
-      "",
-      `Parent: ${get("name")}`,
-      `Phone: ${get("phone")}`,
-      `Email: ${get("email")}`,
-      `Class: ${get("class")}`,
-    ];
-    if (!compact) {
-      lines.push("");
-      lines.push(`Message: ${get("message")}`);
-    }
-    window.open(`https://wa.me/233553355377?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+    // Demo only: nothing is sent or stored.
     setSent(true);
   }
   return (
     <form onSubmit={submit} className="rounded-lg border border-paper/20 bg-paper/10 p-5 backdrop-blur-md sm:p-7">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm text-paper/80">Parent name<input required name="name" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="Your name" /></label>
-        <label className="text-sm text-paper/80">Email<input required type="email" name="email" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="yourname@gmail.com" /></label>
+        <label className="text-sm text-paper/80">Email<input required type="email" name="email" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="yourname@example.com" /></label>
       </div>
-      <label className="mt-4 block text-sm text-paper/80">Phone number<input required type="tel" inputMode="tel" name="phone" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="055 335 5377" /></label>
+      <label className="mt-4 block text-sm text-paper/80">Phone number<input required type="tel" inputMode="tel" name="phone" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="+233 XX XXX XXXX" /></label>
       <label className="mt-4 block text-sm text-paper/80">Class of interest<select name="class" className="mt-1 w-full rounded-md border border-paper/20 bg-ink px-3 py-2.5 text-paper outline-none focus:border-action"><option>Creche</option><option>Nursery</option><option>Kindergarten</option><option>Primary</option><option>JHS</option><option>Not sure yet</option></select></label>
       {!compact && <label className="mt-4 block text-sm text-paper/80">How can we help?<textarea required name="message" rows={4} className="mt-1 w-full resize-none rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="Tell us about your child and what you would like to know." /></label>}
       <Button type="submit" className="mt-5 h-11 w-full rounded-none bg-action text-action-foreground hover:bg-action/90"><Send /> Send to Admissions</Button>
-      {sent ? <p role="status" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-paper"><Check className="size-4 text-growth" /> WhatsApp is opening — press send there to reach admissions.</p> : <p className="mt-3 text-center text-[11px] text-paper/50">Prefer to talk? Call 055 335 5377.</p>}
+      {sent ? <p role="status" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-paper"><Check className="size-4 text-growth" /> Thank you — this is a demo enquiry and was not sent.</p> : <p className="mt-3 text-center text-[11px] text-paper/50">Prefer to talk? Call {PHONE_DISPLAY}.</p>}
     </form>
   );
 }
@@ -64,7 +51,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 const answers = [
   ["How do I apply?", "Visit Admissions for the four-step application guide and enquiry form."],
   ["Can I tour the campus?", "Yes. Use Contact Admissions to request a weekday visit."],
-  ["What ages do you serve?", "We welcome children from 18 months to 15 years — from Creche to JHS — call 055 335 5377 and we will help with class placement."],
+  ["What ages do you serve?", "We welcome children from 18 months to 15 years, from Creche to JHS, and we are happy to help with class placement."],
 ] as const;
 
 export function AdmissionsChat() {

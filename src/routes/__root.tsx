@@ -7,12 +7,12 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AdmissionsChat } from "@/components/school-shared";
 import { SiteShell } from "@/components/site-shell";
+import { OG_IMAGE, SITE_NAME } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -39,9 +39,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -79,13 +76,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Evergreenfield Montessori School — Montessori Creche to JHS in Accra, Ghana" },
-      { name: "description", content: "Evergreenfield Montessori School, Ablekuma Fan-Milk, Accra — Creche to JHS. Ghana curriculum with the Montessori method." },
-      { name: "author", content: "Evergreenfield Montessori School" },
+      { title: "Your School Name — Creche to JHS in Ghana" },
+      { name: "description", content: "Your School Name — a school in Ghana offering Creche to JHS with a caring, child-centred approach to learning." },
+      { name: "author", content: SITE_NAME },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Evergreenfield Montessori School" },
+      { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en_GH" },
-      { property: "og:image", content: "https://evergreenfield-montessori.vercel.app/og-image.jpg" },
+      { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/jpeg" },
@@ -97,8 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/logo.jpg", type: "image/jpeg" },
-      { rel: "apple-touch-icon", href: "/logo.jpg" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" },
