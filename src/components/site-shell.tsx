@@ -3,6 +3,7 @@ import { Facebook, Instagram, Mail, MapPin, Menu, MessageCircle, Phone, Youtube 
 import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+import { PromoTicker } from "@/components/promo-ticker";
 import {
   ADDRESS_SHORT,
   JsonLd,
@@ -93,6 +94,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen overflow-x-hidden bg-paper font-display text-ink">
       <JsonLd data={schoolSchema} />
       {crumbs && <JsonLd data={crumbs} />}
+      <PromoTicker />
       <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-3" aria-label={`${SITE_NAME} home`}>
