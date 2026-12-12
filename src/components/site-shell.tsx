@@ -93,9 +93,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen overflow-x-hidden bg-paper font-display text-ink">
       <JsonLd data={schoolSchema} />
       {crumbs && <JsonLd data={crumbs} />}
-      <div className="bg-amber-400 px-4 py-2 text-center text-xs font-black uppercase tracking-[0.14em] text-ink">
-        Template demo — names, contact details and images on this site are placeholders
-      </div>
       <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-3" aria-label={`${SITE_NAME} home`}>
@@ -194,7 +191,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-        <div className="border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/50">© 2026 {SITE_NAME} · Demo website · {ADDRESS_SHORT}</div>
+        <div className="border-t border-paper/10 px-5 py-5 text-xs text-paper/50">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row sm:pr-20">
+            <span>© 2026 {SITE_NAME} · Demo website · {ADDRESS_SHORT}</span>
+            <a
+              href="https://wa.me/233208460983"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold hover:text-paper"
+            >
+              Built by FenWeb Ghana
+            </a>
+          </div>
+        </div>
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 p-3 backdrop-blur-md lg:hidden">
