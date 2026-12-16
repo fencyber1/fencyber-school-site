@@ -1,8 +1,9 @@
 const SEGMENTS = [
-  { text: "December offer", accent: true },
-  { text: "GHS 300 off Business & Premium packages" },
+  { text: "This month only", accent: true },
+  { text: "Starter GHS 800 — was 1,200" },
+  { text: "Business GHS 1,200 — was 2,200" },
+  { text: "Premium GHS 1,800 — was 3,500" },
   { text: "Free domain + hosting for year 1" },
-  { text: "Offer ends 31 December" },
 ];
 
 function TickerRun({ hidden = false }: { hidden?: boolean }) {
