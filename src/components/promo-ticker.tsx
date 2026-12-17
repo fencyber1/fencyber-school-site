@@ -1,8 +1,8 @@
 const SEGMENTS = [
   { text: "This month only", accent: true },
   { text: "Starter GHS 800 — was 1,200" },
-  { text: "Business GHS 1,200 — was 2,200" },
-  { text: "Premium GHS 1,800 — was 3,500" },
+  { text: "Business GHS 1,500 — was 2,200" },
+  { text: "Premium GHS 2,000 — was 3,500" },
   { text: "Free domain + hosting for year 1" },
 ];
 
