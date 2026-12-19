@@ -64,7 +64,11 @@ function SchoolCrest({ className = "" }: { className?: string }) {
 }
 
 const socials = [
-  { label: "Facebook", href: "#", icon: <Facebook className="size-4" /> },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61597602907592",
+    icon: <Facebook className="size-4" />,
+  },
   { label: "Instagram", href: "#", icon: <Instagram className="size-4" /> },
   {
     label: "TikTok",
@@ -172,7 +176,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   className="size-9 rounded-full border-paper/20 bg-transparent text-paper/70 hover:bg-paper/10 hover:text-paper"
                   aria-label={`${SITE_NAME} on ${social.label}`}
                 >
-                  <a href={social.href}>{social.icon}</a>
+                  <a
+                    href={social.href}
+                    {...(social.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    {social.icon}
+                  </a>
                 </Button>
               ))}
             </div>
